@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vacation Rentals</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#featured">Featured Properties</a></li>
+                <li><a href="#booking">Book Now</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Your Dream Vacation Awaits</h1>
+            <p>Explore the best rental properties around the world</p>
+        </div>
+    </section>
+    <section id="featured">
+        <h2>Featured Properties</h2>
+        <div class="properties">
+            <div class="property">
+                <img src="property1.jpg" alt="Property 1">
+                <h3>Luxury Villa in Bali</h3>
+                <p>$250/night</p>
+            </div>
+            <div class="property">
+                <img src="property2.jpg" alt="Property 2">
+                <h3>Cozy Cabin in the Mountains</h3>
+                <p>$150/night</p>
+            </div>
+            <div class="property">
+                <img src="property3.jpg" alt="Property 3">
+                <h3>Beachfront Apartment</h3>
+                <p>$300/night</p>
+            </div>
+        </div>
+    </section>
+    <section id="booking">
+        <h2>Book Your Stay</h2>
+        <form action="mailto:smayuhana@gmail.com" method="post" enctype="text/plain">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <label for="dates">Booking Dates:</label>
+            <input type="text" id="dates" name="dates" required placeholder="DD/MM/YYYY - DD/MM/YYYY">
+            <button type="submit">Submit</button>
+        </form>
+    </section>
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>Phone: +255692054707</p>
+    </section>
+    <footer>
+        <p>&copy; 2026 Vacation Rentals. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  font-family: 'Arial', sans-serif;
+  transition: background 0.5s ease;
+}
+
+.container:hover {
+  background: linear-gradient(135deg, #2575fc, #6a11cb);
+}
+
+.header {
+  font-size: 3em;
+  margin: 0;
+  animation: fadeIn 1s;
+}
+
+.button {
+  padding: 10px 20px;
+  font-size: 1.2em;
+  color: white;
+  background: #8e44ad;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.button:hover {
+  background: #9b59b6;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .header {
+    font-size: 2em;
+  }
+  .button {
+    font-size: 1em;
+  }
+}
+
+// script.js - Smooth scrolling navigation, booking form, contact form, and animations
+
+// Smooth scrolling for navigation links
+const scrollToSection = (event) => {
+    event.preventDefault();
+    const targetId = event.currentTarget.getAttribute('href');
+    const targetElement = document.querySelector(targetId);
+    if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+};
+
+const navLinks = document.querySelectorAll('a[href^="#"]');
+navLinks.forEach(link => link.addEventListener('click', scrollToSection));
+
+// Booking form functionality
+const bookingForm = document.getElementById('booking-form');
+bookingForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const formData = new FormData(bookingForm);
+    const emailContent = `Name: ${formData.get('name')}\nEmail: ${formData.get('email')}\nDates: ${formData.get('dates')}`;
+
+    fetch('https://example.com/send-email', {
+        method: 'POST',
+        body: JSON.stringify({
+            email: 'smayuhana@gmail.com',
+            subject: 'New Booking Request',
+            content: emailContent
+        }),
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    }).then(response => {
+        if (response.ok) {
+            alert('Booking request sent!');
+        } else {
+            alert('Error sending booking request.');
+        }
+    });
+});
+
+// Contact form handling
+const contactForm = document.getElementById('contact-form');
+contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const formData = new FormData(contactForm);
+    const emailContent = `Name: ${formData.get('name')}\nEmail: ${formData.get('email')}\nMessage: ${formData.get('message')}`;
+
+    fetch('https://example.com/send-email', {
+        method: 'POST',
+        body: JSON.stringify({
+            email: 'smayuhana@gmail.com',
+            subject: 'New Contact Form Submission',
+            content: emailContent
+        }),
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    }).then(response => {
+        if (response.ok) {
+            alert('Message sent!');
+        } else {
+            alert('Error sending message.');
+        }
+    });
+});
+
+// Scroll animations for property cards
+const propertyCards = document.querySelectorAll('.property-card');
+const options = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.1
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('fade-in');
+        }
+    });
+}, options);
+
+propertyCards.forEach(card => observer.observe(card));
